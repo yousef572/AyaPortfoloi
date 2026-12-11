@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aya Mohamed Abd elaziz |  Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --accent: #0ea5e9;
+      --border: #e2e8f0;
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+      --radius: 18px;
+    }
+
+    body.dark {
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-soft: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #818cf8;
+      --primary-hover: #6366f1;
+      --accent: #38bdf8;
+      --border: #1f2937;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88em;
+      background: var(--surface-soft);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(248, 250, 252, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+
+    body.dark header {
+      background: rgba(9, 13, 22, 0.85);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    body.dark .btn-primary {
+      color: #090d16;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-soft);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 48px 0 28px;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 36px;
+      box-shadow: var(--shadow);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(1.85rem, 3.8vw, 2.65rem);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .hero-subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 740px;
+      margin-bottom: 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .quick-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .quick-info span strong {
+      color: var(--text);
+    }
+
+    /* Section Headings */
+    section {
+      padding: 32px 0;
+    }
+
+    .section-head {
+      margin-bottom: 20px;
+    }
+
+    .section-head h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin-bottom: 4px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      align-items: start;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card.full-width {
+      grid-column: 1 / -1;
+    }
+
+    /* Balanced Image Frame */
+    .media-box {
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+      max-height: 280px;
+      overflow: hidden;
+    }
+
+    .media-box > img {
+      max-width: 100%;
+      max-height: 250px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 10px;
+      cursor: zoom-in;
+      transition: transform 0.2s ease;
+    }
+
+    .media-box > img:hover {
+      transform: scale(1.02);
+    }
+
+    .media-stack {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      padding: 12px;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .media-slot {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      min-height: 175px;
+      max-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .media-slot img {
+      max-width: 100%;
+      max-height: 195px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 6px;
+      cursor: zoom-in;
+      transition: transform 0.2s ease;
+    }
+
+    .media-slot img:hover {
+      transform: scale(1.02);
+    }
+
+    .placeholder-guide {
+      padding: 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .project-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pill {
+      display: inline-block;
+      width: fit-content;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      color: var(--primary);
+    }
+
+    .project-body h3 {
+      font-size: 1.18rem;
+      font-weight: 700;
+    }
+
+    .project-body p {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .sub-modules {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 6px;
+    }
+
+    .module-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+    }
+
+    .module-item h4 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .module-item p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+
+    /* Certificate Section */
+    .cert-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: 24px;
+      align-items: center;
+    }
+
+    .cert-frame {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .cert-frame img {
+      max-width: 100%;
+      max-height: 230px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      cursor: zoom-in;
+    }
+
+    .cert-meta {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      box-shadow: var(--shadow);
+    }
+
+    /* Contact */
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px 42px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.84);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 920px;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .lightbox-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .lightbox-inner img {
+      max-width: 100%;
+      max-height: 76vh;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .projects-grid,
+      .cert-card,
+      .sub-modules,
+      .media-stack {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+      .hero-card {
+        padding: 24px;
+      }
+    }
+
+    @media print {
+      header, .btn, .lightbox {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+        color: #000;
+      }
+      .hero-card, .project-card, .cert-card, .contact-card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      
+    }
+    .profile-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.profile-img {
+  width: 190px;
+  height: 190px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 20px;
+  border: 3px solid var(--border);
+  box-shadow: var(--shadow);
+  cursor: zoom-in;
+}
+
+.profile-caption {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+.brand-logo {
+  width: 34px;
+  height: 34px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        <span>AYA MOHAMED</span>
+
+      </a>
+      <a href="#" class="brand">
+  <img src="p.jpeg" alt="Logo" class="brand-logo" />
+  <span>AYA MOHAMED</span>
+</a>
+      <nav class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#certification">Certification</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn btn-outline" id="themeBtn" type="button">Dark Mode</button>
+        <button class="btn btn-primary" onclick="window.print()" type="button">Save PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <span class="badge">Computer Science Student • Innovation University</span>
+          <h1>Aya Mohamed Mohamed Abd elaziz</h1>
+          <p class="hero-subtitle">
+            Computer Science undergraduate at <strong>Innovation University</strong> passionate about
+            <strong>embedded systems &amp; IoT sensors</strong>, <strong>C++ programming</strong>,
+            <strong>computer hardware architecture</strong>, and <strong>networking fundamentals</strong>.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">Explore My Projects</a>
+            <a href="https://github.com/ayamohamed201" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+            <a href="https://www.linkedin.com/in/aya-sharf-22a6a0429" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn</a>
+          </div>
+          <div class="quick-info">
+            
+            <span><strong>University:</strong> Innovation University</span>
+            <span><strong>Major:</strong> Computer Science (CS)</span>
+            <span><strong>Phone:</strong> +20 1024177495</span>
+          </div>
+
+        </div>
+        <div class="profile-box">
+  <img
+    src="p.jpeg"
+    alt="Aya Mohamed"
+    class="profile-img"
+    onclick="openLightbox(this.src, 'Aya Mohamed — CS Student')"
+  />
+  <span class="profile-caption">Aya Mohamed — Innovation University</span>
+</div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <h2>Academic &amp; Technical Projects</h2>
+          <p>Hands-on hardware, software, and foundational computing projects built during my CS studies. Click any image to view full size.</p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: Arduino Smart Environment & Gas Monitor -->
+          <article class="project-card">
+            <div class="media-box">
+              <img
+                src="hardwareproject.jpeg"
+                alt="Smart Environment and Gas Monitoring System"
+                onclick="openLightbox(this.src, 'Smart Environment & Gas Monitoring System (Arduino)')"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="placeholder-guide" style="display: none;">
+                <strong>Project 1 Image Slot</strong>
+                <span>Place image in the same folder as:</span>
+                <code>arduino-project.jpg</code>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <span class="pill">Embedded Systems &amp; IoT Hardware</span>
+              <h3>Smart Environment &amp; Gas Monitoring System</h3>
+              <p>
+                Built a real-time Arduino-based safety and environmental monitoring circuit integrating a
+                <strong>DHT11 temperature &amp; humidity sensor</strong>, <strong>MQ-series gas sensor</strong>,
+                <strong>buzzer alert</strong>, and a <strong>16x2 LCD display</strong> showing live readings
+                (Temperature, Humidity, Gas level, and Safety status).
+              </p>
+              <div class="tags">
+                <span class="tag">Arduino Uno</span>
+                <span class="tag">DHT11 Sensor</span>
+                <span class="tag">MQ Gas Sensor</span>
+                <span class="tag">16x2 LCD</span>
+                <span class="tag">Breadboard Prototyping</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: C++ Calculator Application -->
+          <article class="project-card">
+            <div class="media-stack">
+              <div class="media-slot">
+                <img
+                  src="codetest.jpeg"
+                  alt="C++ Calculator Console Output"
+                  onclick="openLightbox(this.src, 'C++ Calculator — Console Output')"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="placeholder-guide" style="display: none;">
+                  <strong>Console Output Slot</strong>
+                  <code>cpp-output.jpg</code>
+                </div>
+              </div>
+              <div class="media-slot">
+                <img
+                  src="code.jpeg"
+                  alt="C++ Calculator Source Code"
+                  onclick="openLightbox(this.src, 'C++ Calculator — Source Code (Visual Studio)')"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="placeholder-guide" style="display: none;">
+                  <strong>Source Code Slot</strong>
+                  <code>cpp-code.jpg</code>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <span class="pill">C++ Console Application</span>
+              <h3>Interactive Calculator Application (C++)</h3>
+              <p>
+                Developed a C++ console calculator in Visual Studio using <code>switch-case</code> control flow
+                to handle addition, subtraction, multiplication, and division—complete with input operator
+                validation and division-by-zero protection.
+              </p>
+              <div class="tags">
+                <span class="tag">C++</span>
+                <span class="tag">Visual Studio</span>
+                <span class="tag">Control Flow (Switch)</span>
+                <span class="tag">Error Handling</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: Computer Fundamentals & Internet Exploration -->
+          <article class="project-card full-width">
+            <div class="media-box" style="min-height: 140px; max-height: 220px;">
+              <img
+                src="codetest.jpeg"
+                alt="Computer Project: Digital DNA & Inside the Internet"
+                onclick="openLightbox(this.src, 'Computer Project: Digital DNA & Inside the Internet')"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="placeholder-guide" style="display: none;">
+                <strong>Optional Visual / Slide Slot</strong>
+                <span>If you have a slide or poster for this project, name it:</span>
+                <code>computer-project.jpg</code>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <span class="pill">Computer Science Fundamentals Project</span>
+              <h3>Computer Project: Digital DNA &amp; Inside the Internet</h3>
+              <p>
+                A two-part computer science project exploring core computing architecture and global networking concepts:
+              </p>
+              <div class="sub-modules">
+                <div class="module-item">
+                  <h4>First: Explore Digital DNA</h4>
+                  <p>
+                    Introduces the fundamentals of computers, how internal hardware components operate,
+                    what binary representation is, and how data is processed inside a computer.
+                  </p>
+                </div>
+                <div class="module-item">
+                  <h4>Second: Explore Inside the Internet</h4>
+                  <p>
+                    Explains how the internet works, how devices connect and communicate across the world,
+                    and the step-by-step process that happens when we visit a website.
+                  </p>
+                </div>
+              </div>
+              <div class="tags">
+                <span class="tag">Binary &amp; Data Processing</span>
+                <span class="tag">Computer Architecture</span>
+                <span class="tag">Networking &amp; Web Requests</span>
+                <span class="tag">Internet Infrastructure</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certification Section -->
+    <section id="certification">
+      <div class="container">
+        <div class="section-head">
+          <h2>Certifications</h2>
+          <p>Verified technical training offered by Innovation University through Cisco Networking Academy.</p>
+        </div>
+
+        <div class="cert-card">
+          <div class="cert-frame">
+            <img
+              src="cert.png"
+              alt="Cisco Computer Hardware Basics Certificate"
+              onclick="openLightbox(this.src, 'Cisco Networking Academy — Computer Hardware Basics')"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="placeholder-guide" style="display: none;">
+              <strong>Certificate Image Slot</strong>
+              <span>Save certificate in the same folder as:</span>
+              <code>cisco-cert.jpg</code>
+            </div>
+          </div>
+
+          <div>
+            <span class="pill">Cisco Networking Academy • Innovation University</span>
+            <h3 style="font-size: 1.3rem; margin: 8px 0;">Computer Hardware Basics</h3>
+            <p style="color: var(--muted); font-size: 0.95rem;">
+              Awarded to <strong>Aya Mohamed Mohamed Abd elaziz</strong> for successfully completing the
+              Computer Hardware Basics course offered by <strong>Innovation University</strong> through the
+              Cisco Networking Academy program.
+            </p>
+            <div class="cert-meta">
+              <span><strong>Completion Date:</strong> 05 Dec 2026</span>
+              <span><strong>Instructor:</strong> Ahmed Salama</span>
+              <span><strong>Cert ID:</strong> 446d0762-8a55-4344-9bae-1a61fc2467b5</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-head">
+          <h2>Technical Skills</h2>
+          <p>Core competencies gained from coursework, lab prototypes, and certifications.</p>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-chip">C++ Programming</div>
+          <div class="skill-chip">Arduino &amp; Sensors (DHT11 / MQ)</div>
+          <div class="skill-chip">Computer Hardware Basics</div>
+          <div class="skill-chip">Binary &amp; Data Representation</div>
+          <div class="skill-chip">Internet &amp; Networking Basics</div>
+          <div class="skill-chip">Visual Studio &amp; GitHub</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <h2>Contact &amp; Profiles</h2>
+          <p>Connect with me for academic projects, collaborations, or internships.</p>
+        </div>
+
+        <div class="contact-card">
+          <div>
+            <h3 style="margin-bottom: 4px;">Aya Mohamed Mohamed Abd elaziz</h3>
+            <p style="color: var(--muted); font-size: 0.94rem;">
+              CS Student at Innovation University • Phone / WhatsApp: <strong>01024177495</strong>
+            </p>
+          </div>
+          <div class="contact-links">
+            <a href="tel:+201024177495" class="btn btn-outline">Call 01024177495</a>
+            <a href="https://github.com/ayamohamed201" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+            <a href="https://www.linkedin.com/in/aya-sharf-22a6a0429" target="_blank" rel="noopener" class="btn btn-primary">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Aya Mohamed Mohamed Abd elaziz — Innovation University CS Portfolio
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" onclick="if(event.target.id==='lightbox') closeLightbox()">
+    <div class="lightbox-inner">
+      <div class="lightbox-top">
+        <strong id="lightboxCaption">Preview</strong>
+        <button class="btn btn-outline" type="button" onclick="closeLightbox()">Close</button>
+      </div>
+      <img id="lightboxImg" src="" alt="Full preview" />
+    </div>
+  </div>
+
+  <script>
+    const themeBtn = document.getElementById('themeBtn');
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      themeBtn.textContent = document.body.classList.contains('dark') ? 'Light Mode' : 'Dark Mode';
+    });
+
+    function openLightbox(src, caption) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxCaption').textContent = caption;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+</body>
+</html>
